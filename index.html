@@ -554,8 +554,8 @@ document.addEventListener("click",e=>{if(DEV&&!e.target.closest("#devbar,#layout
 const TABS=[["map","Карта","home()"],["rocket","Ракета","tabRocket()"],["shop","Магазин","tabShop()"],["awards","Награды","tabAwards()"],["parents","Родителям","tabParents()"]];
 const pendAwards=()=>{const best=(P.streak&&P.streak.best)||0,cl=P.claimed||{};return MEDALS.filter(m=>best>=m[0]&&!cl["m"+m[0]]).length+ACH().filter(a=>a[5]&&!cl[a[0]]).length};
 const navBar=on=>`<nav class="nav">${TABS.map(t=>`<button class="tab ${t[0]===on?"on":""}" onclick="${t[2]}">${t[0]==="awards"&&pendAwards()?'<i class="nb"></i>':""}<img src="${t[0]==="shop"?"img/icons/chest_closed.png":"img/icons/tab_"+t[0]+".png"}" alt="">${t[1]}</button>`).join("")}</nav>`;
-const AIMG={Dog:"dog",Cat:"cat",Bird:"bird",Fish:"fish",Rabbit:"rabbit",Bear:"bear"},CIMG={Red:"ball_red",Blue:"ball_blue",Yellow:"ball_yellow",Green:"ball_green",Orange:"ball_orange",Pink:"ball_pink",Black:"ball_black"};
-function vis(l,it){const f=l.vt==="color"?CIMG[it[0]]:l.vt==="emoji"?AIMG[it[0]]:null;
+const CIMG={Red:"ball_red",Blue:"ball_blue",Yellow:"ball_yellow",Green:"ball_green",Orange:"ball_orange",Pink:"ball_pink",Black:"ball_black"};
+function vis(l,it){const f=l.vt==="color"?CIMG[it[0]]:null;
  return f?`<img class="pi" src="img/words/${f}.png" alt="">`:l.vt==="color"?`<i class="dot" style="background:${it[2]}"></i>`:l.vt==="emoji"?`<span class="pe">${it[2]}</span>`:it[2]}
 function fly(el,n){
  const a=el.getBoundingClientRect(),b=$("bank").getBoundingClientRect();
@@ -779,7 +779,9 @@ async function sendProgress(){
  const r=await api("/progress",{name:P.name||"",lessons,total:bests(""),max:totalMax(),videos:LESSONS.filter(l=>l.yt).map(l=>({t:l.title,u:"https://youtu.be/"+l.yt}))});
  e.textContent=r&&r.ok?"✓ Результат отправлен в чат с ботом":"Не получилось отправить. Откройте чат с ботом и нажмите Start."}
 function resetP(){if(confirm("Удалить все звёзды и прогресс?")){P={lessons:{},v:2};save();home()}}
-function lesson(id){
+async function lesson(id){
+ const doneCount=Object.values(P.lessons).filter(x=>x&&x.done).length;
+ if(doneCount>=1){const r=await api("/check",{});if(blocked(r))return gate(r,()=>lesson(id))}
  L=LESSONS.find(x=>x.id===id);R={id,stars:0,weak:new Set()};live=false;
  const v=L.yt?`<iframe src="https://www.youtube.com/embed/${L.yt}?rel=0&playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`:`Здесь будет видео урока.<br>Вставьте ID в настройках (yt)`;
  frame(`<h1>${L.title}</h1>${L.yt?`<div class="video">${v}</div>`:`<img class="lessonpl" src="img/planets/planet${PL[LESSONS.indexOf(L)%PL.length]}.png" alt="">`}<button class="btn" onclick="begin()">${id==="abc"||L.kind==="vis"||L.kind==="combo"?"Играть":"Пройти тест"}</button>`);
@@ -1080,8 +1082,6 @@ function intro(){
 async function enter(){
  const n=$("nm").value.trim();
  P.name=n;save();
- const r=await api("/check",{});
- if(blocked(r))return gate(r);
  home();afterHome()}
 function blocked(r){
  if(!initData)return false;            // открыто не из Telegram: проверка невозможна
@@ -1093,13 +1093,15 @@ function why(r){
  if(r.error==="unauthorized")return "Worker не принял данные Telegram (BOT_TOKEN не от этого бота или не сохранён)";
  if(r.subscribed===null)return "Telegram: "+(r.error||"не удалось проверить (бот должен быть админом канала)");
  return ""}
-function gate(r){
+let gateNext=null;
+function gate(r,next){
+ if(next!==undefined)gateNext=next;
  const d=(DEBUG&&r!==undefined&&why(r))?`<p class="center" style="font-size:11px;color:#999">${why(r).replace(/</g,"&lt;")}</p>`:"";
- frame(`<h1>Почти готово!</h1><p class="center">Чтобы пользоваться приложением, подпишитесь на наш канал. Мы очень ценим это ❤️</p>
-  <button class="btn" onclick="openCh()">Открыть канал</button><button class="btn alt" onclick="recheck()">Я подписался(лась)</button>${d}`,false);
- hero("think");say("Подпишитесь, и начнём!")}
+ frame(`<h1>Понравилось?</h1><p class="center">Первый урок пройден! Чтобы открыть остальные планеты и продолжить обучение, подпишитесь на наш канал ❤️</p>
+  <button class="btn" onclick="openCh()">Открыть канал</button><button class="btn alt" onclick="recheck()">Я подписался(лась)</button><button class="link dim" onclick="home()">На карту</button>${d}`,false);
+ hero("think");say("Подпишитесь, чтобы продолжить!")}
 function openCh(){if(!CHANNEL_URL)return;tg&&tg.openTelegramLink?tg.openTelegramLink(CHANNEL_URL):window.open(CHANNEL_URL,"_blank")}
-async function recheck(){const r=await api("/check",{});if(!blocked(r)){home();afterHome()}else{gate(r);hero("try_again");say("Пока не вижу подписки. Попробуйте ещё раз!")}}
+async function recheck(){const r=await api("/check",{});if(!blocked(r)){const nx=gateNext;gateNext=null;nx?nx():(home(),afterHome())}else{gate(r);hero("try_again");say("Пока не вижу подписки. Попробуйте ещё раз!")}}
 async function boot(){
  const v=await cloud.get();
  if(v){try{const c=JSON.parse(v);if(c.name&&!P.name)P.name=c.name;if(P.wallet==null&&c.wallet!=null){P.wallet=c.wallet;P.own=c.own;P.eq=c.eq}if(c.streak&&(!P.streak||c.streak.last>P.streak.last)){P.streak=c.streak;P.freeze=c.freeze||0;P.daily=c.daily}
