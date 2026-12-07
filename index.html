@@ -351,6 +351,35 @@ html:has(#app.t-rocket:not(.deco)),html:has(#app.t-rocket:not(.deco)) body{heigh
 .chipbtn{font:inherit;font-size:20px;font-weight:600;color:var(--ink);background:linear-gradient(#4a2db0,#35207a);border:3px solid var(--gold);border-radius:14px;padding:8px 14px;cursor:pointer;box-shadow:0 4px 0 #1a0d4d}
 .chipbtn:active{transform:translateY(2px)}.chipbtn.used{opacity:.25;pointer-events:none}
 .cats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.cats .opt{text-align:center;font-size:24px;font-weight:700;padding:18px 10px;margin:0}
+
+/* ===== МИНИ-ИГРЫ ===== */
+.daily.games{flex:none;animation:none;color:#fff;text-shadow:0 2px 0 #0b6b63;background:linear-gradient(#4ae8d8,#13b0a2);border-color:#fff1b8;box-shadow:0 4px 0 #0b6b63;padding:5px 16px}
+#app.mgp .hrow{min-height:0;margin:2px 0}#app.mgp #hero{width:64px;height:70px}#app.mgp .bubble{font-size:15px;padding:6px 12px}
+.gcard{display:flex;align-items:center;gap:14px;width:100%;margin:12px 0;padding:12px 14px;text-align:left;font:inherit;color:var(--ink);background:linear-gradient(#4a2db0,#35207a);border:3px solid var(--gold);border-radius:22px;box-shadow:0 5px 0 #1a0d4d;cursor:pointer}
+.gcard:active{transform:translateY(3px);box-shadow:0 2px 0 #1a0d4d}
+.gcard .ge{font-size:46px;flex:none;width:64px;text-align:center}.gcard b{display:block;font-size:22px}.gcard small{display:block;font-size:14px;color:#d4c8ff;margin-top:2px}
+.gcard.lock{opacity:.55;cursor:default;box-shadow:0 5px 0 #1a0d4d}.gcard.lock:active{transform:none}
+.gcap{background:linear-gradient(#3b2290,#2a1766);border:3px solid var(--gold);border-radius:20px;padding:10px 14px;margin:8px 0;text-align:center;font-size:17px}.gcap b{color:var(--gold)}
+.mgh{display:flex;align-items:center;gap:8px;margin-top:6px}.mgh .prog{flex:1}
+.lives{flex:none;display:flex;gap:2px}.lives span{font-size:22px;line-height:1}.lives .off{filter:grayscale(1);opacity:.3}
+.mgs{flex:none;background:linear-gradient(#5a3bc0,#3b2290);border:3px solid var(--gold);border-radius:999px;padding:2px 10px;font-size:17px;font-weight:700;color:#fff}
+.mgsp{flex:none;width:52px;height:52px;border-radius:50%;border:3px solid var(--gold);background:linear-gradient(#4ae8d8,#13b0a2);box-shadow:0 4px 0 #0b6b63;display:grid;place-items:center;padding:0;cursor:pointer}.mgsp img{width:30px}.mgsp:active{transform:translateY(3px);box-shadow:0 1px 0 #0b6b63}
+.arena{position:relative;height:min(52vh,430px);margin:10px 0;border:3px solid var(--gold);border-radius:22px;overflow:hidden;background:linear-gradient(#0f0838cc,#2a1766cc);box-shadow:inset 0 0 30px #0008;touch-action:manipulation}
+.arena:after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:linear-gradient(transparent,#27d6c633 40%,#27d6c6aa);border-top:3px dashed #27d6c6;pointer-events:none}
+.met{position:absolute;left:0;top:0;width:74px;height:74px;border:0;padding:0;border-radius:50% 50% 46% 46%;display:grid;place-items:center;cursor:pointer;color:#fff;background:radial-gradient(circle at 32% 28%,#ffe0ac,#d98a3d 45%,#7a3a1a);box-shadow:0 0 18px #ff9a3c99,inset -6px -8px 12px #0006;will-change:transform;touch-action:manipulation}
+.met:before{content:"";position:absolute;left:50%;bottom:88%;width:34px;height:64px;margin-left:-17px;background:linear-gradient(transparent,#ffb34780 70%,#fff2b0cc);border-radius:50% 50% 0 0;filter:blur(3px);z-index:-1;pointer-events:none}
+.met i{font-style:normal;font-size:38px;line-height:1;font-weight:700;text-shadow:0 2px 0 #0006}
+.met .pi{height:46px}.met .dot{width:40px;height:40px}.met .pe{font-size:38px}
+.met.hit{animation:mhit .45s forwards}@keyframes mhit{to{scale:1.7;opacity:0}}
+.met.bad{animation:mbad .4s forwards}@keyframes mbad{to{scale:.4;opacity:0}}
+.met.reveal{outline:5px solid #46d28a;box-shadow:0 0 28px #46d28a}
+.sprow{display:flex;align-items:center;justify-content:center;gap:18px;margin:6px 0 2px}.sprow .bigem{margin:0;min-width:110px}
+.gru{text-align:center;font-size:20px;color:#d4c8ff;margin:0 0 4px}
+.slots{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.ls{flex:1 1 0;max-width:44px;min-width:0;height:54px;display:grid;place-items:center;border-radius:12px;background:#150b3a;border-bottom:5px solid var(--gold);font-size:30px;font-weight:700;color:var(--teal)}.ls.on{color:#fff;background:#1f6b4d;border-color:#46d28a}
+.ltiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+.lt{width:58px;height:58px;font:inherit;font-size:30px;font-weight:700;border-radius:16px;border:3px solid var(--gold);background:linear-gradient(#4a2db0,#35207a);color:#fff;box-shadow:0 4px 0 #1a0d4d;cursor:pointer;padding:0}
+.lt:active{transform:translateY(2px)}.lt.used{opacity:.2;pointer-events:none}
 </style>
 </head>
 <body>
@@ -576,7 +605,7 @@ function home(){
  const nodes=all.map((a,i)=>{const l=LESSONS[i],p=l&&P.lessons[l.id],lock=!a[2],pl=PL[i%PL.length];
   return `<button class="gnode ${lock?"locked":""} ${i===cur?"cur":""}" style="left:calc(${X[i%X.length]}% - 75px);top:${Y(i)-56}px" ${lock?"":`onclick="lesson('${a[2]}')"`}>${i===cur?'<span class="arr">▼</span>':""}<span class="pl" style="--m:url(img/planets/planet${pl}.png);--d:-${i*.7}s"><img src="img/planets/planet${pl}.png" alt="">${l?`<i class="aura${i===cur?" cur":""}"></i>`:""}<b>${i+1}</b></span><span class="tt"><b>${a[0]}</b><small>${a[1]}</small>${l?`<span class="st ${p&&p.done?"":"zero"}"><img class="si" src="img/icons/star.png" alt=""> ${p?p.best||0:0} / ${maxStars(l)}</span>`:""}</span></button>`}).join("");
  const dn=P.daily===dayKey(new Date());
- frame(`<div class="bar"><button class="daily ${dn?"done":""}" ${dn?"":'onclick="dayStart()"'}>${dn?"✓ Задание дня готово":"🎯 Задание дня"}</button></div><div class="galaxy" style="height:${H}px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#ffc83d" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 13" vector-effect="non-scaling-stroke" opacity=".85"/></svg>${nodes}</div>`,false,"map");
+ frame(`<div class="bar"><button class="daily ${dn?"done":""}" ${dn?"":'onclick="dayStart()"'}>${dn?"✓ Задание дня готово":"🎯 Задание дня"}</button><button class="daily games" onclick="gamesHub()">🎮 Игры</button></div><div class="galaxy" style="height:${H}px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#ffc83d" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 13" vector-effect="non-scaling-stroke" opacity=".85"/></svg>${nodes}</div>`,false,"map");
  hero("wave");say(P.saved===dayKey(new Date())?"❄️ Заморозка спасла твою серию!":(P.name?P.name+", давай":"Давай")+" проверим твои знания! Выбери планету.")}
 let PV=null,ED=false,SEL=-1,DRAG=null;
 const SHOP=[
@@ -1105,8 +1134,130 @@ async function recheck(){const r=await api("/check",{});if(!blocked(r)){const nx
 async function boot(){
  const v=await cloud.get();
  if(v){try{const c=JSON.parse(v);if(c.name&&!P.name)P.name=c.name;if(P.wallet==null&&c.wallet!=null){P.wallet=c.wallet;P.own=c.own;P.eq=c.eq}if(c.streak&&(!P.streak||c.streak.last>P.streak.last)){P.streak=c.streak;P.freeze=c.freeze||0;P.daily=c.daily}
+  if(c.mg&&(!P.mg||c.mg.d>P.mg.d||(c.mg.d===P.mg.d&&c.mg.e>P.mg.e)))P.mg=c.mg;
   if(c.v===2)for(const [k,x] of Object.entries(c.lessons||{})){const m=P.lessons[k];if(!m||(x.best||0)>(m.best||0))P.lessons[k]=x}}catch(e){}}
  if(P.wallet==null)P.wallet=bests("");P.own=P.own||{};P.eq=P.eq||{};applyBg();intro();startLoader()}
+
+/* ===== МИНИ-ИГРЫ: «Метеоритный дождь» и «Сигнал с Земли» =====
+   Слова берутся ТОЛЬКО из пройденных уроков (+ слова букв A–Z, если урок «Буквы» пройден).
+   Звёзды из игр идут в копилку P.wallet, но не больше MG_CAP в день.
+   Они НЕ влияют на уровень/звание и на «Звёзд набрано» в «Родителям». */
+const MG_CAP=10;       // максимум ⭐ из игр в день
+const MG_ROUNDS=8;     // метеоритов (слов) за одну игру
+const MG_WORDS=5;      // слов в «Сигнале с Земли»
+let G={};
+const mgLeft=()=>{const k=dayKey(new Date()),m=P.mg;return Math.max(0,MG_CAP-(m&&m.d===k?m.e:0))};
+const alive=id=>G.id===id&&!!$("arena");
+function gameWords(){
+ const out=[],seen=new Set(),add=(en,ru,v,file)=>{const k=en.toLowerCase();if(seen.has(k))return;seen.add(k);out.push({en,ru,v,file})};
+ LESSONS.forEach(l=>{const p=P.lessons[l.id];if(!p||!p.done||!l.items)return;
+  l.items.forEach(it=>{if(!it[2]||/[?.]/.test(it[0]))return;add(it[0],it[1],vis(l,it),slug(it[0])+"_en")})});
+ if(P.lessons.abc&&P.lessons.abc.done)PAIRS.forEach(p=>add(p[2],LETTER_RU[p[2]]||"",p[3],null));
+ return out}
+const spellPool=()=>gameWords().filter(w=>/^[A-Za-z]{3,8}$/.test(w.en));
+const mgFrame=h=>{frame(h);app.classList.add("mgp")};
+const mgHear=()=>{const t=G.k==="met"?G.cur:G.w&&G.w[G.i];if(t)speak(t.en,t.file)};
+
+/* --- хаб --- */
+async function gamesHub(skip){
+ const done=Object.values(P.lessons).filter(x=>x&&x.done).length;
+ if(!skip&&done>=1){const r=await api("/check",{});if(blocked(r))return gate(r,()=>gamesHub(1))}
+ live=false;G={};
+ const n=gameWords().length,sp=spellPool().length,left=mgLeft(),used=MG_CAP-left;
+ const need="Пройди урок «Буквы» или другой урок с картинками";
+ const card=(fn,e,t,s,ok)=>`<button class="gcard ${ok?"":"lock"}" ${ok?`onclick="${fn}()"`:""}><span class="ge">${e}</span><span class="gt"><b>${t}</b><small>${ok?s:need}</small></span></button>`;
+ frame(`<h1>Игры</h1><div class="gcap">Звёзд за игры сегодня: <b>${used}/${MG_CAP}</b> ⭐<div class="pb big ${left?"":"full"}"><i style="width:${used/MG_CAP*100}%"></i></div>${left?"":"<small>Лимит на сегодня набран. Играй просто для удовольствия!</small>"}</div>
+  ${card("meteorStart","☄️","Метеоритный дождь","Слушай слово и лови нужный метеорит",n>=6)}
+  ${card("spellStart","📡","Сигнал с Земли","Слушай слово и собери его из букв",sp>=4)}`);
+ hero("wave");say("Выбирай игру!")}
+
+/* --- ☄️ Метеоритный дождь --- */
+function meteorStart(){
+ const W=gameWords();if(W.length<6)return gamesHub(1);
+ live=false;const sh=shuffle(W);
+ G={k:"met",id:Date.now(),W,targets:sh.slice(0,Math.min(MG_ROUNDS,sh.length)),i:0,lives:3,score:0,combo:0};
+ mgFrame(`<div class="mgh"><div class="lives" id="lives"></div><div class="prog"><i id="mgp" style="width:0"></i></div><div class="mgs">⭐ <span id="mgsc">0</span></div><button class="mgsp" onclick="mgHear()" aria-label="Послушать"><img src="img/icons/speaker.png" alt=""></button></div><div id="arena" class="arena"></div>`);
+ mgLives();hero("surprise");say("Слушай слово и лови нужный метеорит!");
+ const id=G.id;setTimeout(()=>{if(alive(id))meteorRound()},700)}
+function mgLives(){const e=$("lives");if(e)e.innerHTML=[0,1,2].map(i=>`<span class="${i<G.lives?"":"off"}">🛡️</span>`).join("")}
+function meteorRound(){
+ const g=G,id=g.id,t=g.targets[g.i],ar=$("arena");g.over=false;g.t=0;g.replayed=false;g.cur=t;ar.innerHTML="";
+ $("mgp").style.width=(g.i/g.targets.length*100)+"%";
+ const bad=shuffle(g.W.filter(x=>x.en!==t.en&&x.v!==t.v&&(!t.ru||x.ru!==t.ru)&&!(SYN[t.en]||[]).includes(x.en)&&!(SYN[x.en]||[]).includes(t.en))).slice(0,3);
+ const opts=shuffle([t,...bad]),H=ar.clientHeight,Wd=ar.clientWidth,lanes=shuffle([0,1,2,3]),T=Math.max(5.2,9.2-g.i*.45);
+ g.met=opts.map((w,k)=>{
+  const el=document.createElement("button"),o={w,el,ok:w===t,gone:false,y:-80-Math.random()*150-k*20,v:(H+160)/T*(.9+Math.random()*.2)};
+  el.className="met";el.innerHTML=`<i>${w.v}</i>`;el.style.left=((lanes[k]+.5)*Wd/4-37)+"px";el.style.transform=`translateY(${o.y}px)`;
+  el.addEventListener("pointerdown",e=>{e.preventDefault();meteorTap(o)});ar.appendChild(el);return o});
+ mgHear();hero("think");
+ let last=performance.now();
+ const step=now=>{
+  if(!alive(id)||g.over)return;
+  const dt=Math.min(.05,(now-last)/1000);last=now;g.t+=dt;
+  if(!g.replayed&&g.t>4){g.replayed=true;mgHear()}
+  const hh=ar.clientHeight;
+  for(const o of g.met){if(o.gone)continue;o.y+=o.v*dt;o.el.style.transform=`translateY(${o.y}px)`;
+   if(o.y>hh-74){if(o.ok){meteorMiss(o);return}o.gone=true;o.el.remove()}}
+  requestAnimationFrame(step)};
+ requestAnimationFrame(step)}
+function mgClear(except){G.met.forEach(x=>{if(x!==except&&!x.gone){x.gone=true;x.el.classList.add("bad");setTimeout(()=>x.el.remove(),420)}})}
+function meteorTap(o){
+ const g=G,id=g.id;if(g.over||o.gone)return;
+ if(o.ok){g.over=true;g.score++;g.combo++;fb(1);o.el.classList.add("hit");mgClear(o);$("mgsc").textContent=g.score;
+  hero(g.combo>=3?"happy":"thumbs_up");say(g.combo>=3?`🔥 Комбо x${g.combo}!`:"Отлично!");speak(o.w.en,o.w.file);
+  setTimeout(()=>{if(alive(id))meteorNext()},1100)}
+ else{o.gone=true;o.el.classList.add("bad");setTimeout(()=>o.el.remove(),420);g.combo=0;fb(0);g.lives--;mgLives();
+  if(g.lives<=0){g.over=true;mgClear();hero("try_again");say("Щиты закончились!");setTimeout(()=>{if(alive(id))meteorEnd()},1000)}
+  else{hero("try_again");say("Это другой метеорит! Слушай ещё раз.")}}}
+function meteorMiss(o){
+ const g=G,id=g.id;g.over=true;g.combo=0;fb(0);g.lives--;mgLives();o.el.classList.add("reveal");mgClear(o);
+ hero("think");say(`Запомним: ${o.w.en}${o.w.ru?" — "+o.w.ru:""}`);speak(o.w.en,o.w.file);
+ setTimeout(()=>{if(alive(id))g.lives<=0?meteorEnd():meteorNext()},1700)}
+function meteorNext(){G.i++;G.i>=G.targets.length?meteorEnd():meteorRound()}
+function meteorEnd(){const n=G.targets.length;mgEnd("meteorStart",G.score,n,`Поймано метеоритов: ${G.score} из ${n}`)}
+
+/* --- 📡 Сигнал с Земли --- */
+function spellStart(){
+ const pool=spellPool();if(pool.length<4)return gamesHub(1);
+ live=false;
+ G={k:"sp",id:Date.now(),w:shuffle(pool).slice(0,MG_WORDS).sort((a,b)=>a.en.length-b.en.length),i:0,score:0,flawless:true};
+ spellRound()}
+function spellRound(){
+ const g=G,t=g.w[g.i],word=t.en.toUpperCase(),dec=shuffle("ABCDEFGHIKLMNOPRSTUWY".split("").filter(c=>!word.includes(c))).slice(0,2);
+ g.pos=0;g.mis=0;g.done=false;g.tiles=shuffle([...word.split("").map(c=>({c})),...dec.map(c=>({c}))]);
+ mgFrame(`<div class="prog"><i style="width:${g.i/g.w.length*100}%"></i></div><p class="center" style="margin:6px 0">Слово ${g.i+1} из ${g.w.length}</p>
+  <div class="sprow"><div class="bigem">${t.v}</div><button class="mgsp" style="width:64px;height:64px" onclick="mgHear()" aria-label="Послушать"><img src="img/icons/speaker.png" alt=""></button></div>
+  <p class="gru">${t.ru||"&nbsp;"}</p>
+  <div class="slots" id="slots">${word.split("").map(()=>'<span class="ls"></span>').join("")}</div>
+  <div class="ltiles">${g.tiles.map((x,k)=>`<button class="lt" data-k="${k}" onclick="spellTap(${k})">${x.c}</button>`).join("")}</div><div id="foot"></div>`);
+ // $("arena") нужен для alive(), но здесь таймеров нет
+ hero("think");say("Собери слово из букв!");speak(t.en,t.file)}
+function spellTap(k){
+ const g=G,t=g.w[g.i],word=t.en.toUpperCase(),b=document.querySelector(`.lt[data-k="${k}"]`);
+ if(!b||g.done||b.classList.contains("used"))return;
+ if(g.tiles[k].c===word[g.pos]){fb(1);const s=document.querySelectorAll(".ls")[g.pos];s.textContent=word[g.pos];s.classList.add("on");b.classList.add("used");g.pos++;
+  document.querySelectorAll(".lt.hint").forEach(x=>x.classList.remove("hint"));
+  if(g.pos===word.length)spellDone()}
+ else{fb(0);g.mis++;g.flawless=false;b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");hero("try_again");say("Не та буква! Нажми 🔊 и послушай ещё раз.");
+  if(g.mis>=2){const h=[...document.querySelectorAll(".lt:not(.used)")].find(x=>g.tiles[+x.dataset.k].c===word[g.pos]);if(h)h.classList.add("hint")}}}
+function spellDone(){
+ const g=G,t=g.w[g.i];g.done=true;g.score++;
+ document.querySelectorAll(".ls").forEach((s,i)=>s.textContent=t.en[i]);$("slots").classList.add("ok");
+ speak(t.en,t.file);hero(g.mis?"happy":"thumbs_up");say(`Отлично! ${t.en}${t.ru?" — "+t.ru:""}`);
+ $("foot").innerHTML=`<button class="btn" onclick="spellNext()">${g.i===g.w.length-1?"Готово":"Дальше"}</button>`}
+function spellNext(){if(G.i<G.w.length-1){G.i++;spellRound()}else{const g=G,n=g.w.length,bonus=g.flawless?1:0;mgEnd("spellStart",g.score+bonus,n+1,`Слов собрано: ${g.score} из ${n}${bonus?" · без ошибок +1 ⭐":""}`)}}
+
+/* --- итог (общий) --- */
+function mgEnd(again,score,max,line){
+ const k=dayKey(new Date()),m=P.mg&&P.mg.d===k?P.mg:{d:k,e:0},left=Math.max(0,MG_CAP-m.e),earn=Math.min(score,left);
+ m.e+=earn;P.mg=m;P.wallet=(P.wallet||0)+earn;save();live=false;
+ const good=score>=max*.7;
+ frame(`<h1>${good?"Отлично сыграно!":"Хорошая попытка!"}</h1><p class="center">${line}</p><p class="center">⭐ В копилку: +${earn}</p>
+  ${earn<score?'<p class="center">Лимит звёзд из игр на сегодня набран. Завтра снова!</p>':""}
+  <div class="gcap">Звёзд за игры сегодня: <b>${m.e}/${MG_CAP}</b> ⭐</div>
+  <button class="btn" onclick="${again}()">Играть ещё</button><button class="btn alt" onclick="gamesHub(1)">К играм</button><button class="link dim" onclick="home()">На карту</button>`);
+ hero(good?"reward":"happy");say(good?"Ты супер!":"В следующий раз получится ещё лучше!");if(good){confetti();fb(1)}}
+
 document.addEventListener("gesturestart",e=>e.preventDefault());
 document.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 boot();
